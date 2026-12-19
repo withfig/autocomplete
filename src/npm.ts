@@ -223,6 +223,7 @@ export const npmScriptsGenerator: Fig.Generator = {
       const packageContent = JSON.parse(out);
       const scripts = packageContent["scripts"];
       const figCompletions = packageContent["fig"] || {};
+      const ntlDescriptions = packageContent["ntl"]?.descriptions || {};
 
       if (scripts) {
         return Object.entries(scripts).map(([scriptName, scriptContents]) => {
@@ -234,7 +235,8 @@ export const npmScriptsGenerator: Fig.Generator = {
           return {
             name: scriptName,
             icon,
-            description: scriptContents as string,
+            description:
+              ntlDescriptions[scriptName] ?? (scriptContents as string),
             priority: 51,
             /**
              * If there are custom definitions for the scripts
