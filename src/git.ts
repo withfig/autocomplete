@@ -6,6 +6,15 @@ const filterMessages = (out: string): string => {
     : out;
 };
 
+const parseCommitLine = (line: string): Fig.Suggestion => {
+  const [name, ...message] = line.split(" ");
+  return {
+    name,
+    icon: "fig://icon?type=node",
+    description: message.join(" "),
+  };
+};
+
 const postProcessTrackedFiles: Fig.Generator["postProcess"] = (
   out,
   context
@@ -126,13 +135,7 @@ export const gitGenerators: Record<string, Fig.Generator> = {
         return [];
       }
 
-      return output.split("\n").map((line) => {
-        return {
-          name: line.substring(0, 7),
-          icon: "fig://icon?type=node",
-          description: line.substring(7),
-        };
-      });
+      return output.split("\n").map(parseCommitLine);
     },
   },
 
@@ -172,13 +175,7 @@ export const gitGenerators: Record<string, Fig.Generator> = {
         return [];
       }
 
-      return output.split("\n").map((line) => {
-        return {
-          name: line.substring(0, 7),
-          icon: "fig://icon?type=node",
-          description: line.substring(7),
-        };
-      });
+      return output.split("\n").map(parseCommitLine);
     },
   },
 
