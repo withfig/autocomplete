@@ -1,15 +1,16 @@
 const listPackages: Fig.Generator = {
-  script: ["pip", "list"],
+  // Use the machine-readable format so parsing does not depend on the
+  // column layout and header lines of the default table output
+  script: ["pip", "list", "--format=freeze"],
   postProcess: function (out) {
-    const lines = out.split("\n");
-    const packages = [];
-    for (let i = 2; i < lines.length; i++) {
-      packages.push({
-        name: lines[i],
+    return out
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line.includes("=="))
+      .map((line) => ({
+        name: line.split("==")[0],
         icon: "🐍",
-      });
-    }
-    return packages;
+      }));
   },
 };
 
@@ -16572,7 +16573,11 @@ const completionSpec: Fig.Spec = {
     {
       name: "uninstall",
       description: "Uninstall packages",
-      args: {},
+      args: {
+        name: "package",
+        isVariadic: true,
+        generators: listPackages,
+      },
     },
     {
       name: "freeze",
@@ -16713,6 +16718,11 @@ const completionSpec: Fig.Spec = {
     {
       name: "show",
       description: "Show information about installed packages",
+      args: {
+        name: "package",
+        isVariadic: true,
+        generators: listPackages,
+      },
       options: [
         {
           name: ["-f", "--files"],
