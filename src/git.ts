@@ -259,13 +259,14 @@ export const gitGenerators: Record<string, Fig.Generator> = {
   localOrRemoteBranches: {
     custom: async (tokens, executeShellCommand) => {
       const pp = postProcessBranches({ insertWithoutRemotes: true });
-      if (tokens.includes("-r")) {
+      if (tokens.includes("-r") || tokens.includes("--remotes")) {
         return pp?.(
           (
             await executeShellCommand({
               command: "git",
               args: [
                 "--no-optional-locks",
+                "branch",
                 "-r",
                 "--no-color",
                 "--sort=-committerdate",
