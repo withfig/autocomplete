@@ -92,7 +92,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "deploy",
       description:
-        "build the directory's pushed git branch, or upload the folder when it has none, and release it (creates the app on first run)",
+        "build the directory's pushed git branch, or upload the folder when it has none, and release it (creates the app on first run; signed out, a 24-hour trial with a link to keep it)",
       args: {
         name: "dir",
         isOptional: true,
@@ -116,7 +116,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--org",
           description:
-            "organisation for a NEW app, when your key reaches more than one (zinnector whoami)",
+            "organisation for a NEW app, when your key reaches more than one (zinn whoami)",
           args: {
             name: "id",
           },

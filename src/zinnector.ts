@@ -1150,7 +1150,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "off",
               description:
-                "stop building previews (open ones stay until their pull request closes)",
+                "stop building previews and remove the open preview apps now",
               args: {
                 name: "app",
               },
@@ -1161,6 +1161,58 @@ const completionSpec: Fig.Spec = {
                   args: {
                     name: "id",
                   },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: "db",
+          description:
+            "managed databases for an app: list them, attach one as DATABASE_URL",
+          subcommands: [
+            {
+              name: "list",
+              description:
+                "the account's managed databases (attach one with: zinnector apps db add)",
+              options: [
+                {
+                  name: "--json",
+                  description: "machine-readable output",
+                },
+              ],
+            },
+            {
+              name: "add",
+              description:
+                "attach a managed PostgreSQL database: opens it to your apps, stores the connection string as a secret and ships the CA. The app restarts to pick it up",
+              args: [
+                {
+                  name: "app",
+                },
+                {
+                  name: "database",
+                  isOptional: true,
+                },
+              ],
+              options: [
+                {
+                  name: "--as",
+                  description: "the secret's name in the app",
+                  args: {
+                    name: "NAME",
+                  },
+                },
+                {
+                  name: "--org",
+                  description: "the organisation (default: the key's own)",
+                  args: {
+                    name: "id",
+                  },
+                },
+                {
+                  name: "--json",
+                  description: "machine-readable output",
                 },
               ],
             },
