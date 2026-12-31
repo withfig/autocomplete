@@ -87,6 +87,7 @@ export const configHosts: Fig.Generator = {
       "~/.ssh"
     );
 
+    const seen = new Set<string>();
     return configLines
       .filter(
         (line) =>
@@ -96,7 +97,14 @@ export const configHosts: Fig.Generator = {
         name: host.split(" ")[1],
         description: "SSH host",
         priority: 90,
-      }));
+      }))
+      .filter((suggestion) => {
+        if (seen.has(suggestion.name)) {
+          return false;
+        }
+        seen.add(suggestion.name);
+        return true;
+      });
   },
 };
 
