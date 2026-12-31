@@ -13,14 +13,19 @@ const completionSpec: Fig.Spec = {
         cacheByDirectory: true,
       },
       postProcess: function (out) {
-        return out.split("\n").map((line) => {
-          const [name, description] = line.split("#");
+        return out
+          .split("\n")
+          .map((line) => line.trim())
+          .filter((line) => line.startsWith("rake "))
+          .map((line) => {
+            const [rawName, ...descriptionParts] = line.split("#");
+            const name = rawName.trim().slice("rake ".length);
 
-          return {
-            name: name.trim().slice("rake ".length),
-            description: description.trim(),
-          };
-        });
+            return {
+              name,
+              description: descriptionParts.join("#").trim() || "Rake task",
+            };
+          });
       },
     },
   },
