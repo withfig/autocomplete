@@ -118,7 +118,13 @@ const postProcessBranches =
 export const gitGenerators: Record<string, Fig.Generator> = {
   // Commit history
   commits: {
-    script: ["git", "--no-optional-locks", "log", "--oneline"],
+    script: [
+      "git",
+      "--no-optional-locks",
+      "log",
+      "--oneline",
+      "--max-count=100",
+    ],
     postProcess: function (out) {
       const output = filterMessages(out);
 
