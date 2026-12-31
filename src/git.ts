@@ -4161,6 +4161,11 @@ const completionSpec: Fig.Spec = {
   ],
   subcommands: [
     {
+      name: "cz",
+      description: "Run Commitizen",
+      hidden: true,
+    },
+    {
       name: "archive",
       description: "Create an archive of files from a named tree",
       args: [
