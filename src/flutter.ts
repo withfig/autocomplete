@@ -865,19 +865,23 @@ const completionSpec = {
         generators: {
           script: ["flutter", "channel"],
           postProcess: function (out) {
-            return out
-              .split("\n")
-              .filter((channel) => channel.match(/\w+$/))
-              .map((channel) => ({
-                name: channel.trim().match(/\w+/)[0],
-                active: channel.match(/\*/) != null,
-              }))
-              .map((channel) => ({
-                name: `${channel.name}${channel.active ? " ✅" : ""}`,
-                icon: "🐦",
-                description: "Available channels",
-                insertValue: channel.name,
-              }));
+            return out.split("\n").flatMap((line) => {
+              const match = line.match(
+                /^\s*[*+]?\s*(master|dev|beta|stable)\b/
+              );
+              if (!match) {
+                return [];
+              }
+              const channel = match[1];
+              return [
+                {
+                  name: `${channel}${line.includes("*") ? " ✅" : ""}`,
+                  icon: "🐦",
+                  description: "Available channels",
+                  insertValue: channel,
+                },
+              ];
+            });
           },
         },
       },
