@@ -4397,7 +4397,7 @@ const completionSpec: Fig.Spec = {
       options: [
         {
           name: ["-m", "--message"],
-          // insertValue: "-m '{cursor}'",
+          insertValue: "-m '{cursor}'",
           description: "Use the given message as the commit message",
           args: {
             name: "message",
