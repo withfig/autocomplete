@@ -166,6 +166,64 @@ const completionSpec: Fig.Spec = {
         name: "command",
       },
     },
+    {
+      name: "virtualenv",
+      description: "Create a Python virtual environment",
+      args: [
+        {
+          name: "version",
+          generators: globalList,
+        },
+        {
+          name: "virtualenv-name",
+          isOptional: true,
+        },
+      ],
+    },
+    {
+      name: "virtualenvs",
+      description: "List available Python virtual environments",
+      options: [
+        {
+          name: "--bare",
+          description: "Print only the virtualenv names, one per line",
+        },
+        {
+          name: "--skip-aliases",
+          description: "Skip printing aliases",
+        },
+      ],
+    },
+    {
+      name: "virtualenv-delete",
+      description: "Delete a Python virtual environment",
+      args: {
+        name: "virtualenv-name",
+      },
+    },
+    {
+      name: "virtualenv-prefix",
+      description: "Display the prefix of a Python virtual environment",
+      args: {
+        name: "virtualenv-name",
+        isOptional: true,
+      },
+    },
+    {
+      name: "virtualenv-init",
+      description: "Configure shell integration for pyenv-virtualenv",
+    },
+    {
+      name: "activate",
+      description: "Activate a Python virtual environment",
+      args: {
+        name: "virtualenv-name",
+      },
+    },
+    {
+      name: "deactivate",
+      description: "Deactivate the current Python virtual environment",
+    },
   ],
 };
 
