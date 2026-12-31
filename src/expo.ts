@@ -649,15 +649,13 @@ const completionSpec: Fig.Spec = {
           name: ["-t", "--type"],
           description: "Type of build: [app-bundle|apk]",
           args: {
-            name: "boolean",
+            name: "app-bundle|apk",
             suggestions: [
               {
-                name: "true",
-                icon: "https://raw.githubusercontent.com/expo/expo-cli/master/assets/fig/true.png",
+                name: "app-bundle",
               },
               {
-                name: "false",
-                icon: "https://raw.githubusercontent.com/expo/expo-cli/master/assets/fig/false.png",
+                name: "apk",
               },
             ],
           },
