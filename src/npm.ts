@@ -941,6 +941,71 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "diff",
+      description: "Show changes between package versions",
+      args: {
+        name: "spec",
+        description: "Package spec or local folder to diff",
+        isOptional: true,
+        isVariadic: true,
+      },
+      options: [
+        globalOption,
+        registryOption,
+        verboseOption,
+        {
+          name: "--diff",
+          description: "Show diff of package contents",
+        },
+        {
+          name: "--diff-name-only",
+          description: "Show only filenames that differ",
+        },
+        {
+          name: "--diff-unified",
+          description: "Number of lines of context to show",
+          args: {
+            name: "lines",
+          },
+        },
+        {
+          name: "--diff-ignore-all-space",
+          description: "Ignore whitespace when comparing lines",
+        },
+        {
+          name: "--diff-no-prefix",
+          description: "Do not show source or destination prefixes",
+        },
+        {
+          name: "--diff-src-prefix",
+          description: "Source prefix for diff output",
+          args: {
+            name: "prefix",
+          },
+        },
+        {
+          name: "--diff-dst-prefix",
+          description: "Destination prefix for diff output",
+          args: {
+            name: "prefix",
+          },
+        },
+        {
+          name: "--diff-text",
+          description: "Treat all files as text",
+        },
+        {
+          name: "--tag",
+          description: "Package tag to compare against",
+          args: {
+            name: "tag",
+            suggestions: ["latest", "next", "beta"],
+          },
+        },
+        ...workSpaceOptions,
+      ],
+    },
+    {
       name: ["owner", "author"],
       description: "Manage package owners",
       subcommands: [
