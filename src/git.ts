@@ -91,7 +91,7 @@ const postProcessBranches =
         let description = "Branch";
 
         if (insertWithoutRemotes && name.startsWith("remotes/")) {
-          name = name.slice(name.indexOf("/", 8) + 1);
+          name = name.slice("remotes/".length);
           description = "Remote branch";
         }
 
