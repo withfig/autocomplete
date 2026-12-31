@@ -278,6 +278,7 @@ const dumpOptions: Fig.Option[] = [
   {
     name: "--exclude",
     description: "Exclude files matching PATTERN",
+    isRepeatable: true,
     args: { name: "PATTERN", description: "A glob-style wildcard pattern" },
   },
   { name: "--exclude-backups", description: "Exclude backup and lock files" },
