@@ -2,6 +2,31 @@
 import { filepaths } from "@fig/autocomplete-generators";
 import { packageList } from "./pip";
 
+const pipfileScriptsGenerator: Fig.Generator = {
+  cache: {
+    strategy: "stale-while-revalidate",
+    cacheByDirectory: true,
+  },
+  custom: async (_tokens, executeShellCommand) => {
+    const { stdout } = await executeShellCommand({
+      command: "bash",
+      args: [
+        "-c",
+        'until [[ -f Pipfile ]] || [[ $PWD = \'/\' ]]; do cd ..; done; awk \'/^\\[scripts\\]/ { in_scripts=1; next } /^\\[/ { in_scripts=0 } in_scripts && /=/ { key=$0; sub(/=.*/, "", key); gsub(/^[ \\t]+|[ \\t]+$/, "", key); gsub(/^"|"$/, "", key); if (key != "") print key }\' Pipfile 2>/dev/null',
+      ],
+    });
+
+    return stdout
+      .split("\n")
+      .filter(Boolean)
+      .map((name) => ({
+        name,
+        description: "Script defined in Pipfile [scripts]",
+        priority: 51,
+      }));
+  },
+};
+
 const completionSpec: Fig.Spec = {
   name: "pipenv",
   description: "Python package manager",
@@ -381,11 +406,13 @@ const completionSpec: Fig.Spec = {
     {
       name: "run",
       description: "Spawns a command installed into the virtualenv",
-      subcommands: [
-        {
-          name: "command",
-        },
-      ],
+      args: {
+        name: "command",
+        description: "Command or Pipfile script to run",
+        generators: pipfileScriptsGenerator,
+        filterStrategy: "fuzzy",
+        isCommand: true,
+      },
       options: [
         {
           name: "--python",
