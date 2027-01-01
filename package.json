@@ -23,6 +23,7 @@
     "maintained node versions"
   ],
   "scripts": {
+    "predev": "node scripts/check-fig-app.mjs",
     "dev": "npx @withfig/autocomplete-tools dev",
     "create-spec": "npx @withfig/autocomplete-tools create-spec",
     "build": "npx @withfig/autocomplete-tools compile",
