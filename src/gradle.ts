@@ -348,7 +348,7 @@ const sharedOptions: Fig.Option[] = [
   },
 ];
 
-const completionSpec: Fig.Spec = {
+export const completionSpec: Fig.Spec = {
   name: "gradle",
   description:
     "Gradle is an open-source build automation tool that is designed to be flexible enough to build almost any type of software",
