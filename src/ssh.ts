@@ -88,10 +88,7 @@ export const configHosts: Fig.Generator = {
     );
 
     return configLines
-      .filter(
-        (line) =>
-          line.trim().toLowerCase().startsWith("host ") && !line.includes("*")
-      )
+      .filter((line) => line.trim().toLowerCase().startsWith("host "))
       .map((host) => ({
         name: host.split(" ")[1],
         description: "SSH host",
