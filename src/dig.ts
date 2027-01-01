@@ -92,6 +92,10 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "+nocomments +noquestion +noauthority +noadditional +nostats",
+      // Keep spaces unescaped when the grouped query flags are inserted.
+      // eslint-disable-next-line @withfig/fig-linter/no-useless-insertvalue
+      insertValue:
+        "+nocomments +noquestion +noauthority +noadditional +nostats",
       description: "Query only answer section",
     },
   ],
