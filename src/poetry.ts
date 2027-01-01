@@ -1,3 +1,5 @@
+import { packageList } from "./pip";
+
 const help: Fig.Option = {
   name: ["-h", "--help"],
   description: "Display help information",
@@ -130,7 +132,12 @@ const completionSpec: Fig.Spec = {
           description: "Do not perform operations (only update the lockfile)",
         },
       ],
-      args: { name: "name", description: "The packages to add" },
+      args: {
+        name: "name",
+        description: "The packages to add",
+        isVariadic: true,
+        suggestions: packageList,
+      },
     },
     {
       name: "build",
