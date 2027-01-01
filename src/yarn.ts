@@ -23,6 +23,32 @@ export const yarnScriptParserDirectives: Fig.Arg["parserDirectives"] = {
   },
 };
 
+const yarnRunBinariesGenerator: Fig.Generator = {
+  cache: {
+    strategy: "stale-while-revalidate",
+    cacheByDirectory: true,
+  },
+  custom: async (_tokens, executeShellCommand) => {
+    const { stdout } = await executeShellCommand({
+      command: "bash",
+      args: [
+        "-c",
+        "until [[ -d node_modules/ ]] || [[ $PWD = '/' ]]; do cd ..; done; ls -1 node_modules/.bin/ 2>/dev/null",
+      ],
+    });
+
+    return stdout
+      .split("\n")
+      .filter(Boolean)
+      .map((name) => ({
+        name,
+        description: "Executable from node_modules/.bin",
+        icon: "fig://icon?type=package",
+        priority: 40,
+      }));
+  },
+};
+
 export const nodeClis = new Set([
   "vue",
   "vite",
@@ -1279,7 +1305,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "script",
           description: "Script to run from your package.json",
-          generators: npmScriptsGenerator,
+          generators: [npmScriptsGenerator, yarnRunBinariesGenerator],
           filterStrategy: "fuzzy",
           parserDirectives: yarnScriptParserDirectives,
           isCommand: true,
